@@ -1,0 +1,220 @@
+---
+const isRu = Astro.locals.starlightRoute.lang === 'ru';
+
+const tools = [
+  {
+    name: 'Python 3.14',
+    ru: 'Язык всех примеров курса; минимальная версия указана в pyproject.toml, uv ставит её сам.',
+    en: 'The language of every course example; the minimum version is set in pyproject.toml and uv installs it.',
+  },
+  {
+    name: 'uv',
+    ru: 'Ставит Python и зависимости из pyproject.toml и uv.lock, запускает примеры через uv run.',
+    en: 'Installs Python and the dependencies from pyproject.toml and uv.lock, and runs examples through uv run.',
+  },
+  {
+    name: 'typesafe-sdk',
+    ru: 'Официальный Python-клиент System One API: классы Choice, Noul, Score и клиенты TypeSafeClient и AsyncTypeSafeClient.',
+    en: 'The official Python client for the System One API: Choice, Noul and Score classes plus TypeSafeClient and AsyncTypeSafeClient.',
+  },
+  {
+    name: 'Jev',
+    ru: 'Облачная System One модель TypeSafe. Принимает state и вопросы, возвращает вероятности и не пишет текст.',
+    en: 'TypeSafe’s hosted System One model. It takes a state and questions, returns probabilities and does not generate text.',
+  },
+  {
+    name: 'Laya',
+    ru: 'Открытая System One модель и Python-библиотека: отвечает на Choice, Noul и Score в формате Jev.',
+    en: 'An open System One model and Python library: answers Choice, Noul and Score questions in the Jev format.',
+  },
+  {
+    name: 'laya-serve',
+    ru: 'HTTP-сервер над Laya с эндпоинтами /v1/systemone, /v1/systemone/batch, /health и Swagger в /docs.',
+    en: 'An HTTP server around Laya with /v1/systemone, /v1/systemone/batch, /health and Swagger at /docs.',
+  },
+  {
+    name: 'laya-train',
+    ru: 'Дообучение чекпойнта Laya на размеченных CSV или JSONL; --dry-run проверяет данные без обучения.',
+    en: 'Fine-tunes a Laya checkpoint on labelled CSV or JSONL data; --dry-run checks the data without training.',
+  },
+  {
+    name: 'Kev',
+    ru: 'Открытая модель на базе Qwen 3.5 с LoRA-адаптером и указывающей головой; сервер kev.serve собирает запросы в пачки.',
+    en: 'An open model built on Qwen 3.5 with a LoRA adapter and pointing head; the kev.serve server batches incoming requests.',
+  },
+  {
+    name: 'SemIf / OpenJev',
+    ru: 'Замороженная Qwen 3.5, у которой берутся логиты букв-вариантов без генерации текста.',
+    en: 'A frozen Qwen 3.5 whose logits for option letters are read directly, without generating text.',
+  },
+  {
+    name: 'Tev1',
+    ru: 'Экспериментальная модель Together AI на базе Qwen 3.5 4B, дообученная выбирать букву варианта.',
+    en: 'Together AI’s experimental Qwen 3.5 4B model fine-tuned to pick an option letter.',
+  },
+  {
+    name: 'Ollama',
+    ru: 'Локальный сервер языковых моделей; в курсе запускает Tev1 через эндпоинт /v1/systemone.',
+    en: 'A local model server; in the course it runs Tev1 through the /v1/systemone endpoint.',
+  },
+  {
+    name: 'Ollaya',
+    ru: 'Однофайловый рантайм для System One моделей в духе Ollama: скачивает модели и отвечает в формате Jev.',
+    en: 'A single-binary runtime for System One models in the spirit of Ollama: it pulls models and answers in the Jev format.',
+  },
+  {
+    name: 'OpenJev',
+    ru: 'Диффузионный сервер System One моделей: читает логиты меток из холста и пересчитывает неуверенные слоты.',
+    en: 'A diffusion-based System One server: reads label logits from a canvas and recomputes uncertain slots.',
+  },
+  {
+    name: 'vLLM / SGLang',
+    ru: 'Серверы инференса для GPU-продакшена с высокой пропускной способностью; маршрут /v1/systemone добавлен осенью 2026 года.',
+    en: 'High-throughput inference servers for GPU production; their /v1/systemone route was added in autumn 2026.',
+  },
+  {
+    name: 'Streamlit',
+    ru: 'На нём написано приложение Ticketdesk: разбор одного тикета, загрузка пачки, надёжность вероятностей и стоимость.',
+    en: 'Powers the Ticketdesk app: single-ticket analysis, batch upload, probability reliability and cost estimates.',
+  },
+  {
+    name: 'httpx2',
+    ru: 'HTTP-клиент, на котором построен SDK; MockTransport подменяет сервер в демо сбоев и ретраев.',
+    en: 'The HTTP client underneath the SDK; MockTransport replaces the server in the failure and retry demo.',
+  },
+  {
+    name: 'Ruff',
+    ru: 'Линтер и форматтер Python; команды проверки кода курса есть в README.',
+    en: 'Python linter and formatter; the course code-check commands live in the README.',
+  },
+  {
+    name: 'mypy',
+    ru: 'Проверка типов в строгом режиме: следит за Category, Route и TypedTriage в пакете ticketdesk.',
+    en: 'Strict type checking: keeps Category, Route and TypedTriage in the ticketdesk package honest.',
+  },
+  {
+    name: 'Mermaid',
+    ru: 'Схемы пайплайнов в Markdown: курс использует их для плана запроса, каскада и финального проекта.',
+    en: 'Pipeline diagrams in Markdown: the course uses them for the request flow, cascade and final project.',
+  },
+];
+
+const copy = isRu
+  ? {
+      eyebrow: 'Стек',
+      heading: 'Все инструменты и библиотеки курса',
+      intro: 'Наведите курсор или нажмите на инструмент, чтобы прочитать, что он делает.',
+    }
+  : {
+      eyebrow: 'Stack',
+      heading: 'Every tool and library in the course',
+      intro: 'Hover over or tap a tool to see what it does.',
+    };
+---
+
+<section class="rag-stack" aria-labelledby="rag-stack-title" data-rag-stack>
+  <div class="rag-section-head">
+    <p class="rag-eyebrow">{copy.eyebrow}</p>
+    <h2 class="rag-section-title" id="rag-stack-title">{copy.heading}</h2>
+    <p class="rag-section-intro">{copy.intro}</p>
+  </div>
+  <ul class="rag-stack__list">
+    {
+      tools.map((tool) => {
+        const desc = isRu ? tool.ru : tool.en;
+        return (
+          <li>
+            <span
+              class="rag-stack__item"
+              tabindex="0"
+              data-stack-item
+              data-tip={desc}
+              aria-label={`${tool.name}: ${desc}`}
+            >
+              {tool.name}
+            </span>
+          </li>
+        );
+      })
+    }
+  </ul>
+  <div class="rag-stack__tooltip" role="tooltip" data-stack-tooltip hidden></div>
+</section>
+
+<script>
+  const root = document.querySelector('[data-rag-stack]');
+  if (root) {
+    const tooltip = root.querySelector('[data-stack-tooltip]');
+    const items = Array.from(root.querySelectorAll('[data-stack-item]'));
+    let activeItem = null;
+
+    const hide = () => {
+      if (!tooltip) return;
+      tooltip.hidden = true;
+      activeItem = null;
+    };
+
+    const show = (item) => {
+      if (!tooltip || !item) return;
+      const text = item.getAttribute('data-tip') || '';
+      if (!text) return;
+      activeItem = item;
+      tooltip.textContent = text;
+      tooltip.hidden = false;
+
+      const margin = 10;
+      const gap = 10;
+      const itemRect = item.getBoundingClientRect();
+      const tipRect = tooltip.getBoundingClientRect();
+      let left = itemRect.left + itemRect.width / 2 - tipRect.width / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tipRect.width - margin));
+      let top = itemRect.top - tipRect.height - gap;
+      if (top < margin) top = itemRect.bottom + gap;
+      if (top + tipRect.height > window.innerHeight - margin) {
+        top = Math.max(margin, window.innerHeight - tipRect.height - margin);
+      }
+      tooltip.style.left = `${Math.round(left)}px`;
+      tooltip.style.top = `${Math.round(top)}px`;
+    };
+
+    root.addEventListener('pointerover', (event) => {
+      const item = event.target instanceof Element ? event.target.closest('[data-stack-item]') : null;
+      if (item && item !== activeItem) show(item);
+    });
+
+    root.addEventListener('pointerout', (event) => {
+      const item = event.target instanceof Element ? event.target.closest('[data-stack-item]') : null;
+      if (!item) return;
+      const next = event.relatedTarget;
+      if (!next || !(next instanceof Element) || !item.contains(next)) hide();
+    });
+
+    root.addEventListener('focusin', (event) => {
+      const item = event.target instanceof Element ? event.target.closest('[data-stack-item]') : null;
+      if (item) show(item);
+    });
+
+    root.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (!next || !(next instanceof Node) || !root.contains(next)) hide();
+    });
+
+    root.addEventListener('click', (event) => {
+      const item = event.target instanceof Element ? event.target.closest('[data-stack-item]') : null;
+      if (item) show(item);
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      const item = event.target instanceof Element ? event.target.closest('[data-stack-item]') : null;
+      if (!item) hide();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') hide();
+    });
+
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    items.forEach((item) => item.addEventListener('blur', hide));
+  }
+</script>

@@ -2,7 +2,7 @@ from collections import Counter
 from statistics import median
 
 from src.modules.m3_calibration.choose_thresholds import category_cost, grid
-from src.modules.m7_production.log_decisions import LOG_PATH
+from src.modules.m5_production.log_decisions import LOG_PATH
 from src.ticketdesk.calibration import print_reliability
 from src.ticketdesk.dataset import load_tickets
 from src.ticketdesk.decision_log import read_log

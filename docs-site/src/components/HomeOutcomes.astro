@@ -1,0 +1,103 @@
+---
+const isRu = Astro.locals.starlightRoute.lang === 'ru';
+
+const items = isRu
+  ? [
+      {
+        title: 'Отличать System One от LLM',
+        desc: 'Объяснять, почему выбор из четырёх категорий через языковую модель — дорогой if, и какие задачи быстрее и дешевле решают Jev, Laya, Kev и Tev1.',
+      },
+      {
+        title: 'Проектировать вопросы Noul, Choice и Score',
+        desc: 'Описывать варианты без пересечений, задавать несколько вопросов к одному state за один запрос и получать вероятности, а не текст для парсинга.',
+      },
+      {
+        title: 'Запускать локальные модели и сравнивать их',
+        desc: 'Поднимать laya-serve, Ollama с Tev1 и другие рантаймы, прогонять один набор тикетов через разные бэкенды и сверять категории, срочность и задержку.',
+      },
+      {
+        title: 'Измерять калибровку и выбирать пороги',
+        desc: 'Строить кривые надёжности, считать ECE и Brier, делить выборку на dev и hold-out и выбирать порог по цене ложных и пропущенных ошибок.',
+      },
+      {
+        title: 'Собирать паттерны System Design',
+        desc: 'Ставить router, guardrails, relevance filter, map-reduce и каскад: модель решает, когда уверена, LLM подключается в средней зоне, человек получает спорное.',
+      },
+      {
+        title: 'Доводить сервис до production',
+        desc: 'Добавлять повторы и fallback, типизированные ответы, лог решений, пересчёт порогов по логу, стоимость успешного решения и приложение Ticketdesk.',
+      },
+    ]
+  : [
+      {
+        title: 'Tell System One models from LLMs',
+        desc: 'Explain why picking one of four categories with an LLM is an expensive if, and which tasks Jev, Laya, Kev and Tev1 handle faster and cheaper.',
+      },
+      {
+        title: 'Design Noul, Choice and Score questions',
+        desc: 'Write non-overlapping options, ask several questions about one state in a single request and receive probabilities instead of text to parse.',
+      },
+      {
+        title: 'Run local models and compare them',
+        desc: 'Start laya-serve, Ollama with Tev1 and other runtimes, run one ticket set through several backends and compare categories, urgency and latency.',
+      },
+      {
+        title: 'Measure calibration and choose thresholds',
+        desc: 'Build reliability diagrams, compute ECE and Brier, split data into dev and hold-out and pick a threshold from the cost of false and missed decisions.',
+      },
+      {
+        title: 'Assemble system design patterns',
+        desc: 'Add a router, guardrails, a relevance filter, map-reduce and a cascade: the model decides when confident, an LLM handles the middle zone and a human gets the rest.',
+      },
+      {
+        title: 'Take the service to production',
+        desc: 'Add retries and fallback, typed results, a decision log, threshold recomputation from logs, cost per successful ticket and the Ticketdesk Streamlit app.',
+      },
+    ];
+
+const copy = isRu
+  ? {
+      eyebrow: 'Результат',
+      heading: 'Чему научитесь',
+      intro: 'От первого запроса к Jev и Laya до калибровки, паттернов и запуска сервиса на потоке тикетов.',
+    }
+  : {
+      eyebrow: 'Outcomes',
+      heading: "What you'll learn",
+      intro: 'From the first request to Jev and Laya to calibration, system design patterns and a running ticket triage service.',
+    };
+---
+
+<section class="rag-outcomes" aria-labelledby="rag-outcomes-title">
+  <div class="rag-section-head">
+    <p class="rag-eyebrow">{copy.eyebrow}</p>
+    <h2 class="rag-section-title" id="rag-outcomes-title">{copy.heading}</h2>
+    <p class="rag-section-intro">{copy.intro}</p>
+  </div>
+  <ul class="rag-outcomes__grid">
+    {
+      items.map((item) => (
+        <li class="rag-outcome">
+          <span class="rag-outcome__mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 20 20"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 10.5l3.5 3.5L16 5.5" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="rag-outcome__title">{item.title}</h3>
+            <p class="rag-outcome__desc">{item.desc}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

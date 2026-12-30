@@ -1,0 +1,292 @@
+---
+const isRu = Astro.locals.starlightRoute.lang === 'ru';
+const base = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/`;
+const localizedHref = (href: string) => `${base}${isRu ? 'ru/' : ''}${href.replace(/^\.?\//, '')}`;
+
+type MapNode = {
+  id: string;
+  href: string;
+  title: string;
+  desc: string;
+  lines: string[];
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
+
+const nodes: MapNode[] = isRu
+  ? [
+      {
+        id: 'start',
+        href: './what-is-system-one/',
+        title: 'С чего начать',
+        desc: 'Что такое System One модели, чем они отличаются от LLM, как подготовить окружение и сделать первый запрос.',
+        lines: ['Что такое System One', 'Быстрый старт', 'Первый запрос'],
+        x: 30,
+        y: 40,
+        w: 245,
+        h: 152,
+      },
+      {
+        id: 'basics',
+        href: './questions/',
+        title: 'Jev и вопросы',
+        desc: 'Типы вопросов Noul, Choice и Score, вероятности и уверенность, один запрос вместо трёх.',
+        lines: ['Noul, Choice, Score', 'Один запрос вместо трёх', 'Вероятности вместо текста'],
+        x: 345,
+        y: 40,
+        w: 275,
+        h: 152,
+      },
+      {
+        id: 'triage',
+        href: './ticket-triage/',
+        title: 'Триаж тикетов',
+        desc: 'Первый классификатор поддержки: категория, срочность, порог и чтение вероятностей.',
+        lines: ['Категория и срочность', 'Порог 0.5', 'Первый классификатор'],
+        x: 700,
+        y: 40,
+        w: 270,
+        h: 152,
+      },
+      {
+        id: 'local',
+        href: './local-models/',
+        title: 'Локальные модели',
+        desc: 'Laya, Kev, SemIf, Tev1 и OpenJev, рантаймы laya-serve, Ollama, Kev и Ollaya, дообучение Laya.',
+        lines: ['Laya, Kev, Tev1, SemIf', 'Рантаймы и сравнение', 'Дообучение Laya'],
+        x: 40,
+        y: 285,
+        w: 280,
+        h: 132,
+      },
+      {
+        id: 'calibration',
+        href: './calibration/',
+        title: 'Калибровка',
+        desc: 'Кривые надёжности, ECE и Brier, пороги по цене ошибок, слабости вероятностных моделей и бенчмарки.',
+        lines: ['Кривые, ECE и Brier', 'Пороги и цена ошибок', 'Слабости и бенчмарки'],
+        x: 380,
+        y: 285,
+        w: 290,
+        h: 132,
+      },
+      {
+        id: 'patterns',
+        href: './patterns/',
+        title: 'System design',
+        desc: 'Router, guardrails, relevance filter, map-reduce, каскад и гибридный пайплайн Ticketdesk.',
+        lines: ['Router и guardrails', 'Relevance и map-reduce', 'Каскад и пайплайн'],
+        x: 720,
+        y: 285,
+        w: 300,
+        h: 132,
+      },
+      {
+        id: 'production',
+        href: './production/',
+        title: 'Production',
+        desc: 'Проектирование вопросов, типы и state, надёжность с ретраями и fallback, лог решений и стоимость успеха.',
+        lines: ['Вопросы, типы и state', 'Надёжность и фолбэк', 'Лог решений и стоимость'],
+        x: 170,
+        y: 520,
+        w: 360,
+        h: 132,
+      },
+      {
+        id: 'practice',
+        href: './ticketdesk-app/',
+        title: 'Ticketdesk и проект',
+        desc: 'Streamlit-приложение для разбора одного тикета и пачки, финальный проект, отчёт и предложение для бизнеса.',
+        lines: ['Streamlit-приложение', 'Оценка и отчёт', 'Финальный проект'],
+        x: 610,
+        y: 520,
+        w: 360,
+        h: 132,
+      },
+    ]
+  : [
+      {
+        id: 'start',
+        href: './what-is-system-one/',
+        title: 'Start here',
+        desc: 'What System One models are, how they differ from LLMs, how to set up the environment and make the first request.',
+        lines: ['What is System One', 'Quickstart', 'First request'],
+        x: 30,
+        y: 40,
+        w: 245,
+        h: 152,
+      },
+      {
+        id: 'basics',
+        href: './questions/',
+        title: 'Jev & questions',
+        desc: 'Noul, Choice and Score questions, probabilities and confidence, and asking several questions in one request.',
+        lines: ['Noul, Choice, Score', 'One request vs three', 'Probabilities, not text'],
+        x: 345,
+        y: 40,
+        w: 275,
+        h: 152,
+      },
+      {
+        id: 'triage',
+        href: './ticket-triage/',
+        title: 'Ticket triage',
+        desc: 'The first support classifier: category, urgency, a threshold and how to read the returned probabilities.',
+        lines: ['Category and urgency', 'Threshold 0.5', 'First classifier'],
+        x: 700,
+        y: 40,
+        w: 270,
+        h: 152,
+      },
+      {
+        id: 'local',
+        href: './local-models/',
+        title: 'Local models',
+        desc: 'Laya, Kev, SemIf, Tev1 and OpenJev, the laya-serve, Ollama, Kev and Ollaya runtimes, and fine-tuning Laya.',
+        lines: ['Laya, Kev, Tev1, SemIf', 'Runtimes and comparison', 'Fine-tuning Laya'],
+        x: 40,
+        y: 285,
+        w: 280,
+        h: 132,
+      },
+      {
+        id: 'calibration',
+        href: './calibration/',
+        title: 'Calibration',
+        desc: 'Reliability diagrams, ECE and Brier score, thresholds from error costs, probabilistic weaknesses and benchmarks.',
+        lines: ['Reliability, ECE, Brier', 'Thresholds and costs', 'Weaknesses and benchmarks'],
+        x: 380,
+        y: 285,
+        w: 290,
+        h: 132,
+      },
+      {
+        id: 'patterns',
+        href: './patterns/',
+        title: 'System design',
+        desc: 'Router, guardrails, relevance filter, map-reduce, cascade and the hybrid Ticketdesk pipeline.',
+        lines: ['Router and guardrails', 'Relevance and map-reduce', 'Cascade and pipeline'],
+        x: 720,
+        y: 285,
+        w: 300,
+        h: 132,
+      },
+      {
+        id: 'production',
+        href: './production/',
+        title: 'Production',
+        desc: 'Question design, types and state, reliability with retries and fallback, decision logs and cost per success.',
+        lines: ['Questions, types and state', 'Reliability and fallback', 'Decision log and cost'],
+        x: 170,
+        y: 520,
+        w: 360,
+        h: 132,
+      },
+      {
+        id: 'practice',
+        href: './ticketdesk-app/',
+        title: 'Ticketdesk & project',
+        desc: 'The Streamlit app for one ticket and batches, the final project, an evaluation report and a business proposal.',
+        lines: ['Streamlit application', 'Evaluation and report', 'Final project'],
+        x: 610,
+        y: 520,
+        w: 360,
+        h: 132,
+      },
+    ];
+
+const copy = isRu
+  ? {
+      eyebrow: 'Маршрут',
+      heading: 'Как идти по курсу',
+      mapLabel: 'Интерактивная карта курса',
+      note: 'последовательный маршрут · 7 модулей',
+      scrollHint: 'Прокрутите карту вбок',
+    }
+  : {
+      eyebrow: 'Roadmap',
+      heading: 'How to move through the course',
+      mapLabel: 'Interactive course map',
+      note: 'guided path · 7 modules',
+      scrollHint: 'Scroll the map sideways',
+    };
+---
+
+<section class="rag-map" aria-labelledby="rag-map-title">
+  <div class="rag-section-head">
+    <p class="rag-eyebrow">{copy.eyebrow}</p>
+    <h2 class="rag-section-title" id="rag-map-title">{copy.heading}</h2>
+  </div>
+
+  <div class="rag-map__frame">
+    <div class="rag-map__scroll">
+      <div class="rag-map__canvas">
+        <svg
+          class="rag-map__svg"
+          viewBox="0 0 1060 690"
+          role="group"
+          aria-label={copy.mapLabel}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <marker
+              id="rag-map-arrow"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--rag-ink)"></path>
+            </marker>
+          </defs>
+
+          <g class="rag-map__links" aria-hidden="true">
+            <path d="M275 116 H345" marker-end="url(#rag-map-arrow)"></path>
+            <path d="M620 116 H700" marker-end="url(#rag-map-arrow)"></path>
+
+            <path d="M835 192 V235"></path>
+            <path d="M190 235 H835"></path>
+            <path d="M190 235 V285" marker-end="url(#rag-map-arrow)"></path>
+
+            <path d="M320 351 H380" marker-end="url(#rag-map-arrow)"></path>
+            <path d="M670 351 H720" marker-end="url(#rag-map-arrow)"></path>
+
+            <path d="M870 417 V455"></path>
+            <path d="M350 455 H870"></path>
+            <path d="M350 455 V520" marker-end="url(#rag-map-arrow)"></path>
+
+            <path d="M530 586 H610" marker-end="url(#rag-map-arrow)"></path>
+          </g>
+
+          <text x="530" y="224" text-anchor="middle" class="rag-map__note">{copy.note}</text>
+
+          {
+            nodes.map((node) => (
+              <a
+                class="rag-map__node"
+                href={localizedHref(node.href)}
+                data-map-node={node.id}
+                aria-label={`${node.title}: ${node.desc}`}
+              >
+                <rect class="rag-map__box" x={node.x} y={node.y} width={node.w} height={node.h} />
+                <text class="rag-map__title" x={node.x + 22} y={node.y + 36}>
+                  {node.title}
+                </text>
+                {node.lines.map((line, index) => (
+                  <text class="rag-map__line" x={node.x + 22} y={node.y + 68 + index * 21}>
+                    {line}
+                  </text>
+                ))}
+              </a>
+            ))
+          }
+        </svg>
+      </div>
+    </div>
+    <p class="rag-map__hint">{copy.scrollHint}</p>
+  </div>
+</section>

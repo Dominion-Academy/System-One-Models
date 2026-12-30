@@ -1,0 +1,68 @@
+---
+const isRu = Astro.locals.starlightRoute.lang === 'ru';
+
+const items = isRu
+  ? [
+      {
+        title: 'Разработчикам на Python',
+        desc: 'Пишете на Python и хотите разобраться в новом классе моделей: от первого запроса к Jev и Laya до собственного классификатора тикетов.',
+      },
+      {
+        title: 'Backend- и product-инженерам',
+        desc: 'Нужно быстро разложить поток писем, заявок или логов по категориям и решить, когда вызывать дорогую LLM, а когда обойтись коротким запросом.',
+      },
+      {
+        title: 'ML/AI-инженерам и аналитикам',
+        desc: 'Хотите измерять вероятность, а не только точность: калибровка, ECE, Brier, hold-out, слабости моделей и сравнение бенчмарков.',
+      },
+      {
+        title: 'Командам перед запуском',
+        desc: 'Готовите прототип с guardrails, каскадом, фолбэками, логом решений и расчётом стоимости, где ошибки и ручная проверка стоят денег.',
+      },
+    ]
+  : [
+      {
+        title: 'Python developers',
+        desc: 'You write Python and want to understand a new class of models: from the first request to Jev and Laya to your own support-ticket classifier.',
+      },
+      {
+        title: 'Backend and product engineers',
+        desc: 'You need to route a stream of emails, requests or logs into categories and decide when to call an expensive LLM and when a short decision call is enough.',
+      },
+      {
+        title: 'ML/AI engineers and analysts',
+        desc: 'You want to measure probabilities, not only accuracy: calibration, ECE, Brier score, hold-out data, model weaknesses and benchmark comparisons.',
+      },
+      {
+        title: 'Teams preparing to launch',
+        desc: 'You are building a prototype with guardrails, a cascade, fallbacks, a decision log and cost estimates, where errors and manual review cost money.',
+      },
+    ];
+
+const copy = isRu
+  ? {
+      eyebrow: 'Аудитория',
+      heading: 'Кому подойдёт курс',
+    }
+  : {
+      eyebrow: 'Audience',
+      heading: 'Who the course is for',
+    };
+---
+
+<section class="rag-audience" aria-labelledby="rag-audience-title">
+  <div class="rag-section-head">
+    <p class="rag-eyebrow">{copy.eyebrow}</p>
+    <h2 class="rag-section-title" id="rag-audience-title">{copy.heading}</h2>
+  </div>
+  <ul class="rag-audience__grid">
+    {
+      items.map((item) => (
+        <li class="rag-audience__card">
+          <h3 class="rag-audience__title">{item.title}</h3>
+          <p class="rag-audience__desc">{item.desc}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

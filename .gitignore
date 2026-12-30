@@ -14,3 +14,7 @@ CLAUDE.md
 
 # Прочие файлы (если есть)
 presentation
+
+# docs site
+docs-site/node_modules/
+docs-site/.astro/
